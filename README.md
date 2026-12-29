@@ -6,6 +6,8 @@ mode; the kernel briefly switches to real mode for the BIOS keyboard, screen
 and clock, then resumes the same C call. No native keyboard or display driver
 is needed for this path.
 
+For a step-by-step lab, start with [Calling the BIOS from a 32-bit kernel](docs/tutorial.md). You will print two characters, read one key, and give a background job its first turn.
+
 ## Build and boot
 
 On Linux, install GNU Make, GCC with 32-bit x86 code generation, GNU binutils,
