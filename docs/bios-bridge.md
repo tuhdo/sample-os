@@ -58,3 +58,19 @@ frame, GDT, interrupt forwarding or A20 machinery.
   mode; a service taking a buffer needs an explicitly reserved real-mode
   buffer and its segment:offset. Native disk, USB and UEFI support are
   outside this example.
+
+## Optional firmware and ABI regression
+
+Run `python3 tests/bios-bridge/run.py` from the repository root. It requires
+Python 3, NASM, GNU binutils with ELF32/i386 support, GCC with `-m32`
+freestanding support, and `qemu-system-i386` with SeaBIOS and VGA firmware.
+No C runtime, KVM, root privileges or display is needed. If using nondefault
+tools, set `CC`, `LD`, `OBJCOPY`, `NASM`, `QEMU` to their executable paths;
+`QEMU_FIRMWARE_DIR` can point at a custom QEMU firmware directory.
+
+This test builds the **actual** bridge into a small fixture instead of booting
+the shell. On both i440FX and Q35 it checks the first two VGA cells, repeats
+128 empty-key and clock-call pairs, waits for the BIOS tick to advance using
+idle, injects one emulated keypress, and verifies its scan code, ASCII byte
+and consumption. It then checks the protected stack, callee-saved registers,
+segment selectors, CR0, IF, GDTR and IDTR. Images are temporary.
