@@ -38,7 +38,7 @@ uint16_t add_segment(descriptor_table* t, uint32_t base, uint32_t limit, uint32_
     return auto_id ?  (t->free_id - 1) : id;
 }
 
-inline int8_t null_segment_p(segment_descriptor* s) {
+int8_t null_segment_p(segment_descriptor* s) {
     return (s->raw == 0);
 }
 
@@ -57,7 +57,7 @@ void setup_gdt(struct tss* init_tss) {
 
   gdt_add_segment(0x0000, 0xFFFF,
                   SEG4K | SEG32 | SEG64_0 | SEG_LIMIT_16_19(0xf) |
-                  SEG_PRESENT | SEG_RING0 | SEG_CODE_DATA | SEG_RWE);
+                  SEG_PRESENT | SEG_RING0 | SEG_CODE_DATA | SEG_RW);
 
   gdt_add_segment((uintptr_t) init_tss, 0x067,
                   SEG1B | SEG_AVAILABLE_1 | SEG_LIMIT_16_19(0x0) |

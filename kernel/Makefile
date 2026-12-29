@@ -1,7 +1,7 @@
 BUILD_DIR=../build
 KERNEL=$(BUILD_DIR)/kern/kernel
 
-CFLAGS=-Wall -Wno-format
+CFLAGS=-ffreestanding -fno-pie -fcommon -std=gnu11 -Wall -Wno-format
 CFLAGS+=-fno-stack-protector -fno-omit-frame-pointer -fno-asynchronous-unwind-tables
 CFLAGS+=-fno-builtin -masm=intel -m32 -nostdlib -gdwarf-2 -ggdb3 -save-temps
 
