@@ -1,4 +1,4 @@
-#include <inttypes.h>
+#include <stdint.h>
 
 #define LAPIC_BASE 0xfee00000
 #define LAPIC_VERSION_REG LAPIC_BASE + 0x0030

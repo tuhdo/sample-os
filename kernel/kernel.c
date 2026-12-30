@@ -6,7 +6,12 @@
 #include "task1.h"
 #include "lapic.h"
 
-void _start();
+#ifdef SAMPLE_BIOS_SHELL
+void shell_main(void);
+#define KERNEL_ENTRY bios_kernel_main
+#else
+#define KERNEL_ENTRY _start
+#endif
 
 struct tss init_tss ={
   .esp0 = 0x10000,
@@ -26,8 +31,13 @@ struct tss init_tss ={
   .gs_r = DATA_SELECTOR,
 };
 
-void _start() {
+void KERNEL_ENTRY(void) {
   setup_gdt(&init_tss);
+#ifdef SAMPLE_BIOS_SHELL
+  /* Firmware owns the PIC, PIT and keyboard on this boot path.  Do not
+     enable the protected-mode LAPIC timer or dispatch the demo tasks. */
+  shell_main();
+#else
   setup_irq();
   set_ds(0x10);
   set_ss(0x10);
@@ -49,4 +59,5 @@ void _start() {
 
   /* ltr(0x28); */
   /* asm("jmp 0x28:00"); */
+#endif
 }

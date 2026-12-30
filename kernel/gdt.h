@@ -1,4 +1,4 @@
-#include <inttypes.h>
+#include <stdint.h>
 #include "bitmanip.h"
 #include "asm.h"
 
@@ -142,4 +142,5 @@ extern gdt_t gdt;
 uint16_t add_segment(descriptor_table *t, uint32_t base, uint32_t limit, uint32_t access, uint16_t id, uint8_t auto_id);
 segment_descriptor* get_segment(descriptor_table *table, uint16_t index);
 int8_t null_segment_p(segment_descriptor* s);
-void setup_gdt();
+struct tss;
+void setup_gdt(struct tss *init_tss);

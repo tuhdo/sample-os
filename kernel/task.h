@@ -1,6 +1,6 @@
 #include "gdt.h"
 #include "asm.h"
-#include <inttypes.h>
+#include <stdint.h>
 
 #pragma once
 
@@ -106,7 +106,7 @@ extern struct tss init_tss;
         ldt_##name.size = DESCRIPTOR_SIZE * 3;                          \
         ldt_##name.free_id = 0;                                         \
                                                                         \
-        task_id_##name = gdt_add_segment((uintptr_t) &name##_tss, 0x067, \ 
+        task_id_##name = gdt_add_segment((uintptr_t) &name##_tss, 0x067, \
                                          SEG1B | SEG_AVAILABLE_1 | SEG_LIMIT_16_19(0x0) | \
                                          SEG_PRESENT | SEG_RING0 | SEG_SYSTEM | SEG_TSS32_AVAILABLE); \
         ldt_id = gdt_add_segment((uintptr_t) &name##_ldt_segments, ldt_##name.size, \
